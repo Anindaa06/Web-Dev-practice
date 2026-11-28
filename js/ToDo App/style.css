@@ -1,0 +1,13 @@
+body {
+  font-family: Arial;
+}
+
+#main-heading {
+  text-align: center;
+}
+
+.task-add-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
