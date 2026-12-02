@@ -15,7 +15,7 @@ function displayitems(){
   let inner = '';
   for (let i = 0; i < todo.length; i++){
     inner += `
-      <div>
+      <div class = "task">
         <span>${todo[i]}</span>
         <button onclick = "todo.splice(${i}, 1); displayitems();">Delete</button>
       </div>
