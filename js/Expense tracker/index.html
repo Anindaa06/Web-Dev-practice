@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">FinTrack.</h2>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">Transactions</a>
+                <a href="#">Analytics</a>
+                <a href="#">Settings</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header>
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Here's your financial overview.</p>
+                </div>
+
+                <button class="add-btn">+ Add Transaction</button>
+            </header>
+
+            <!-- Summary Cards -->
+            <section class="summary">
+
+                <div class="card">
+                    <p>Total Balance</p>
+                    <h2>₹45,000</h2>
+                    <span>Available balance</span>
+                </div>
+
+                <div class="card">
+                    <p>Total Income</p>
+                    <h2 class="income">₹60,000</h2>
+                    <span>This month</span>
+                </div>
+
+                <div class="card">
+                    <p>Total Expenses</p>
+                    <h2 class="expense">₹15,000</h2>
+                    <span>This month</span>
+                </div>
+
+            </section>
+
+            <!-- Transactions -->
+            <section class="transactions">
+
+                <div class="section-heading">
+                    <h2>Recent Transactions</h2>
+                    <a href="#">View All</a>
+                </div>
+
+                <div class="transaction-list">
+
+                    <div class="transaction">
+                        <div>
+                            <h3>Food & Dining</h3>
+                            <p>Today · 12:30 PM</p>
+                        </div>
+                        <strong class="expense">- ₹500</strong>
+                    </div>
+
+                    <div class="transaction">
+                        <div>
+                            <h3>Monthly Salary</h3>
+                            <p>Yesterday · 10:00 AM</p>
+                        </div>
+                        <strong class="income">+ ₹30,000</strong>
+                    </div>
+
+                    <div class="transaction">
+                        <div>
+                            <h3>Shopping</h3>
+                            <p>28 November · 5:45 PM</p>
+                        </div>
+                        <strong class="expense">- ₹2,500</strong>
+                    </div>
+
+                    <div class="transaction">
+                        <div>
+                            <h3>Transportation</h3>
+                            <p>27 November · 9:00 AM</p>
+                        </div>
+                        <strong class="expense">- ₹300</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
