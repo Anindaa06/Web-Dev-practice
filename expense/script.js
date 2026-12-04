@@ -5,5 +5,5 @@ const formatdate = today.toLocaleDateString("en-GB", {
   month: "long",
 });
 
-document.querySelector(".date").innerHTML = formatdate;
+document.querySelector(".date").innerHTML = formatdate.toUpperCase();
 
