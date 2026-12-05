@@ -197,7 +197,7 @@ li:hover {
 }
 
 .bottom-card {
-  height: 320px;
+  height: 350px;
   padding: 20px 25px;
 }
 
@@ -227,7 +227,7 @@ li:hover {
 }
 
 .insight-main-txt {
-  font-size: 15px;
+  font-size: 18px;
   font-weight: bold;
   margin-top: 5px;
   margin-bottom: 0px;
@@ -262,7 +262,62 @@ li:hover {
 }
 
 .transaction-filters {
-  display: flex;
-  gap: 10px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 10px;
 }
 
+.search-box {
+    flex: 1;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 15px;
+    border:1px solid #dedede;
+    border-radius: 8px;
+    box-sizing: border-box;
+    background-color: white;
+    height: 35px;
+}
+
+.transaction-filters select {
+    padding: 5px;
+    border:1px solid #dedede;
+    border-radius: 8px;
+    background-color: white;
+    cursor: pointer;
+    height: 35px;
+}
+
+.transaction-table table {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.transaction-table th {
+  color: #8d8d8d;
+  border-bottom: 1px solid #dedede;
+  text-align: left;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 15px 10px;
+}
+
+.tbody-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  padding: 30px;
+}
+
+footer{
+  text-align: center;
+  padding: 10px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #a8a8a8;
+}
