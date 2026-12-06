@@ -27,6 +27,30 @@
 
     <main class="main-content">
       
+      <div class="modal" id="transaction-form">
+        <div class="modal-content">
+          <h2 class="insight-main-txt">Add Transaction</h2>
+          <form id="form">
+            <input type="text" id="title" placeholder="Transaction title" required>
+            <input type="number" placeholder="Amount" id="amount" required min="0.01">
+            <select id="type" required>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+            <select id="category" required>
+              <option value="food">Food</option>
+              <option value="travel">Travel</option>
+              <option value="shopping">Shopping</option>
+              <option value="salary">Salary</option>
+              <option value="other">Other</option>
+            </select>
+            <input type="date" id="date" required>
+            <button type="button" id="closeModal">Cancel</button>
+            <button type="submit">Done</button>
+          </form>
+        </div>
+      </div>
+
       <div class="top-content">
         <div class="top-content-left">
           <div class="date" id="current-date"></div>
@@ -34,7 +58,7 @@
           <p id="dashboard-description">Here’s what’s happening with your money.</p>
         </div>
         <div>
-          <button class="add-transaction-btn">+ Add Transaction</button>
+          <button class="add-transaction-btn" id="addbtn">+ Add Transaction</button>
         </div>
       </div>
 
