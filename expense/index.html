@@ -32,7 +32,7 @@
           <h2 class="insight-main-txt">Add Transaction</h2>
           <form id="form">
             <input type="text" id="title" placeholder="Transaction title" required>
-            <input type="number" placeholder="Amount" id="amount" required min="0.01">
+            <input type="number" placeholder="Amount" id="amount" required min="0.01" step="0.01">
             <select id="type" required>
               <option value="income">Income</option>
               <option value="expense">Expense</option>
@@ -183,7 +183,7 @@
               <div class="logo-top">↗</div>
               <h3 class="insight-main-txt">No transactions found</h3>
               <p class="insight-sub-txt">Add a transaction or adjust your search and filters.</p>
-              <button class="add-transaction-btn">Add your first transaction</button>
+              <button class="add-transaction-btn" id="addbtn2">Add your first transaction</button>
           </div>
         </div>
         
