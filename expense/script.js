@@ -26,11 +26,15 @@ closebtn.addEventListener("click", () => {
 });
 
 const transactions = [];
+const trec = document.getElementById("transactions-recorded");
+const larexp = document.getElementById("largest-expense");
+const avgexp = document.getElementById("average-expense");
 const tbody = document.getElementById("table-body");
 const form = document.getElementById("form");
 let totalBal = 0.00;
-  let income = 0.00;
-  let expense = 0.00;
+let income = 0.00;
+let expense = 0.00;
+
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -58,7 +62,7 @@ form.addEventListener("submit", (event) => {
     date
   }
 
-  if (type === "income") {
+  if (type === "Income") {
     totalBal += amount;
     income += amount;
   } else {
@@ -71,7 +75,7 @@ form.addEventListener("submit", (event) => {
     <td>${transaction.category}</td>
     <td>${transaction.date}</td>
     <td>${transaction.type}</td>
-    <td>${transaction.type === "Income" ? "+" : "-"}${transaction.amount}</td>
+    <td>${transaction.type === "Income" ? "+ " : "- "}₹${transaction.amount}</td>
   `;
 
   tbody.appendChild(row);
@@ -82,9 +86,25 @@ form.addEventListener("submit", (event) => {
 
   transactions.push(transaction);
 
+  trec.textContent = `${transactions.length}`;
+  const expenseList = transactions.filter(
+    t => t.type === `Expense`
+  );
+  const largestExpense = expenseList.length > 0 ? Math.max(... expenseList.map(t => t.amount)): 0;
+  const totalexpense = expenseList.reduce(
+    (sum, t) => sum + t.amount, 0
+  );
+  
+  const averageexp = expenseList.length > 0 ? totalexpense / expenseList.length : 0;
+
+  larexp.textContent = `₹${largestExpense.toFixed(2)}`;
+  avgexp.textContent = `₹${averageexp.toFixed(2)}`;
+
   form.reset();
   modal.classList.remove("show");
   emptystate.classList.add("show");
-  });
+
+});
+
 
   
