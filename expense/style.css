@@ -305,6 +305,16 @@ li:hover {
   padding: 15px 10px;
 }
 
+.transaction-table tbody td {
+  color: #8d8d8d;
+  border-bottom: 1px solid #dedede;
+  text-align: left;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 15px 10px;
+  margin-left: 10px;
+}
+
 .tbody-container {
   display: flex;
   align-items: center;
@@ -412,3 +422,6 @@ footer{
     background-color: #e2e5e2;
 }
 
+.empty-state.show {
+  display: none;
+}

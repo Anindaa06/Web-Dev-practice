@@ -34,15 +34,17 @@
             <input type="text" id="title" placeholder="Transaction title" required>
             <input type="number" placeholder="Amount" id="amount" required min="0.01" step="0.01">
             <select id="type" required>
-              <option value="income">Income</option>
-              <option value="expense">Expense</option>
+              <option value="">Select type</option>
+              <option value="Income">Income</option>
+              <option value="Expense">Expense</option>
             </select>
             <select id="category" required>
-              <option value="food">Food</option>
-              <option value="travel">Travel</option>
-              <option value="shopping">Shopping</option>
-              <option value="salary">Salary</option>
-              <option value="other">Other</option>
+              <option value="">Select category</option>
+              <option value="Food">Food</option>
+              <option value="Travel">Travel</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Salary">Salary</option>
+              <option value="Other">Other</option>
             </select>
             <input type="date" id="date" required>
             <button type="button" id="closeModal">Cancel</button>
@@ -69,7 +71,7 @@
             <div class="logo-top">◈</div>
           </div>
           <div class="main-sec">
-            <h3 class="amount amt-inc">₹0.00</h3>
+            <h3 class="amount amt-inc" id="total-bal">₹0.00</h3>
             <h5 class="sub-text-sec">Income minus expenses</h5>
           </div>
         </div>
@@ -79,7 +81,7 @@
             <div class="logo-top">↗</div>
           </div>
           <div class="main-sec">
-            <h3 class="amount amt-inc">₹0.00</h3>
+            <h3 class="amount amt-inc" id="income">₹0.00</h3>
             <h5 class="sub-text-sec">All recorded income</h5>
           </div>
         </div>
@@ -89,7 +91,7 @@
             <div class="logo-top">↘</div>
           </div>
           <div class="main-sec">
-            <h3 class="amount amt-exp">₹0.00</h3>
+            <h3 class="amount amt-exp" id="expense">₹0.00</h3>
             <h5 class="sub-text-sec">All recorded expenses</h5>
           </div>
         </div>
@@ -171,7 +173,7 @@
               <th>TYPE</th>
               <th>AMOUNT</th>
             </thead>
-            <tbody>
+            <tbody id="table-body">
               
             </tbody>
           </table>
