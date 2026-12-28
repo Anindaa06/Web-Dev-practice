@@ -4,7 +4,15 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  flex: 0 0 240px;
   width: 240px;
+  height: 100vh;
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  overflow-y: auto;
+  box-sizing: border-box;
 }
 
 body {
@@ -73,6 +81,25 @@ li:hover {
   color: #fff;
 }
 
+.nav li.active {
+  background-color: rgb(55, 96, 55);
+  color: #fff;
+}
+
+.nav li a {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 .nav-icon {
   margin-right: 10px;
   font-size: 20px;
@@ -114,6 +141,95 @@ li:hover {
   flex-direction: column;
   gap: 10px;
   padding: 20px 25px;
+}
+
+#spending-overview-card {
+  gap: 8px;
+  overflow: hidden;
+}
+
+.overview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.overview-header .insight-sub-txt {
+  margin-top: 0;
+  letter-spacing: 0.06em;
+}
+
+.overview-header .insight-main-txt {
+  color: #1b2e1b;
+  font-size: 17px;
+}
+
+.overview-period {
+  color: #4f914f;
+  background: #edf8ed;
+  border-radius: 12px;
+  padding: 5px 9px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.overview-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  gap: 8px;
+}
+
+.overview-stat {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.overview-stat span {
+  color: #858585;
+  font-size: 10px;
+}
+
+.overview-stat strong {
+  overflow: hidden;
+  color: #263326;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.monthly-chart {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  overflow: visible;
+}
+
+.chart-axis {
+  stroke: #e8ece8;
+  stroke-width: 1;
+}
+
+.chart-bar {
+  fill: #67a767;
+  transition: fill 0.15s ease;
+}
+
+.chart-bar:hover {
+  fill: #376037;
+}
+
+.chart-label {
+  fill: #939993;
+  font-size: 9px;
+}
+
+.overview-footnote {
+  margin: -4px 0 0;
+  color: #929892;
+  font-size: 10px;
 }
 
 .add-transaction-btn {
@@ -197,8 +313,10 @@ li:hover {
 }
 
 .bottom-card {
-  height: 350px;
+  min-height: 350px;
+  height: auto;
   padding: 20px 25px;
+  box-sizing: border-box;
 }
 
 .amt-inc {
@@ -293,7 +411,13 @@ li:hover {
 
 .transaction-table table {
   width: 100%;
+  min-width: 600px;
   margin-top: 10px;
+}
+
+.transaction-table {
+  width: 100%;
+  overflow-x: auto;
 }
 
 .transaction-table th {
@@ -424,4 +548,147 @@ footer{
 
 .empty-state.show {
   display: none;
+}
+
+.theme-toggle-row {
+  width: calc(100% - 30px);
+  margin: auto 15px 18px;
+  padding: 14px 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #d8e6d8;
+  font-size: 12px;
+}
+
+.theme-switch {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 24px;
+  flex: 0 0 auto;
+}
+
+.theme-switch input {
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.theme-slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  border-radius: 999px;
+  background: #687468;
+  transition: background-color 0.2s ease;
+}
+
+.theme-slider::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s ease;
+}
+
+.theme-switch input:checked + .theme-slider {
+  background: #67a767;
+}
+
+.theme-switch input:checked + .theme-slider::before {
+  transform: translateX(18px);
+}
+
+.theme-switch input:focus-visible + .theme-slider {
+  outline: 2px solid #b8e7b8;
+  outline-offset: 3px;
+}
+
+body.dark-mode {
+  background-color: #111711;
+  color: #e4ebe4;
+}
+
+.dark-mode .main-content {
+  color: #e4ebe4;
+}
+
+.dark-mode .card,
+.dark-mode .modal-content {
+  background-color: #1c251d;
+  color: #e4ebe4;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+}
+
+.dark-mode #dashboard-title,
+.dark-mode .insight-main-txt,
+.dark-mode .overview-header .insight-main-txt,
+.dark-mode .overview-stat strong,
+.dark-mode .modal-content h2 {
+  color: #e4ebe4;
+}
+
+.dark-mode #dashboard-description,
+.dark-mode #current-date,
+.dark-mode .top-sec,
+.dark-mode .insight-sub-txt,
+.dark-mode .overview-stat span,
+.dark-mode .overview-footnote {
+  color: #aab6aa;
+}
+
+.dark-mode .overview-period,
+.dark-mode .logo-top {
+  background-color: #263c29;
+  color: #9bd19b;
+}
+
+.dark-mode .chart-axis {
+  stroke: #39463a;
+}
+
+.dark-mode .chart-label {
+  fill: #aab6aa;
+}
+
+.dark-mode .transaction-table th,
+.dark-mode .transaction-table tbody td {
+  color: #b7c1b7;
+  border-color: #354036;
+}
+
+.dark-mode .search-box input,
+.dark-mode .transaction-filters select,
+.dark-mode #form input,
+.dark-mode #form select {
+  border-color: #3b493d;
+  background-color: #151c16;
+  color: #e4ebe4;
+  color-scheme: dark;
+}
+
+.dark-mode .search-box input::placeholder {
+  color: #899689;
+}
+
+.dark-mode .reset-btn,
+.dark-mode #form button[type="button"] {
+  background-color: #2a342b;
+  color: #d4ddd4;
+}
+
+.dark-mode .reset-btn:hover,
+.dark-mode #form button[type="button"]:hover {
+  background-color: #374438;
+}
+
+.dark-mode footer {
+  color: #899689;
 }
